@@ -1,0 +1,9 @@
+{
+  "name": "@instagram-automation/instagram",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./index.ts",
+  "dependencies": {
+    "axios": "^1.6.2"
+  }
+}

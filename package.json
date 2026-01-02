@@ -1,0 +1,17 @@
+{
+  "name": "instagram-auto-post",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --watch apps/worker/index.ts",
+    "start": "bun run apps/worker/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}
