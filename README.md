@@ -76,9 +76,50 @@ Instagram Reels requirements:
 - **Resolution**: 1080x1920 recommended
 - **URL**: Must be publicly accessible (HTTPS)
 
+## Automatic Token Refresh
+
+The tool now automatically checks your token expiration and refreshes it when < 7 days remain!
+
+**Setup (Optional but Recommended):**
+
+Add to your `.env`:
+```env
+FACEBOOK_APP_ID=your_app_id
+FACEBOOK_APP_SECRET=your_app_secret
+```
+
+When you run `bun start`, the tool will:
+1. Check token expiration (days remaining)
+2. Auto-refresh if < 7 days (extends to 60 days)
+3. Notify you to update `.env` with new token
+
+**Manual refresh:**
+```bash
+bun run extend-token.ts
+```
+
+## Notifications
+
+Get notified about token expiration and post status via Slack or Email!
+
+**Setup Slack (Optional):**
+1. Create webhook: https://api.slack.com/messaging/webhooks
+2. Add to `.env`: `SLACK_WEBHOOK_URL=your_webhook_url`
+
+**Setup Email (Optional):**
+```env
+EMAIL_ENABLED=true
+EMAIL_SERVICE=resend
+EMAIL_API_KEY=your_api_key
+EMAIL_FROM=noreply@yourdomain.com
+EMAIL_TO=your@email.com
+```
+
+See [NOTIFICATIONS.md](./NOTIFICATIONS.md) for detailed setup.
+
 ## Important Notes
 
-1. **Access Token Expiration**: Instagram access tokens expire after 60 days. You'll need to refresh them periodically.
+1. **Token Auto-Refresh**: Tokens are automatically refreshed when < 7 days remain (if Facebook App credentials are set).
 
 2. **Rate Limits**: Instagram allows approximately 25 posts per day for new accounts.
 
